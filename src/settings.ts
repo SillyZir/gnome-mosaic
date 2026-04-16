@@ -39,9 +39,10 @@ function settings_new_schema(schema: string): Settings {
     const schemaDir =
         Gio.File.new_for_path(get_current_path()).get_child('schemas');
 
-    let schemaSource = schemaDir.query_exists(null)
+    const schemaPath = schemaDir.query_exists(null) ? schemaDir.get_path() : null;
+    let schemaSource = schemaPath
         ? GioSSS.new_from_directory(
-              schemaDir.get_path(),
+              schemaPath,
               GioSSS.get_default(),
               false
           )
