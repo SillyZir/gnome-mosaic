@@ -751,6 +751,7 @@ function pointer_already_on_window(meta: Meta.Window): boolean {
 export async function getBorderRadii(
     actor: Meta.WindowActor
 ): Promise<[number, number, number, number] | undefined> {
+    if (!actor) return;
     const opaqueLimit = 200;
     const {x, y, width, height} = actor.get_meta_window().get_frame_rect();
     const monitorIndex = actor.get_meta_window().get_monitor();
